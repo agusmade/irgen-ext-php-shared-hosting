@@ -87,7 +87,7 @@ async function main() {
   const routerPath = writeRouter(publicDir);
   const port = await getFreePort();
 
-  const php = spawn("php", ["-S", `localhost:${port}`, routerPath], {
+  const php = spawn("php", ["-S", `127.0.0.1:${port}`, "-d", "display_errors=On", "-d", "error_reporting=E_ALL", routerPath], {
     cwd: publicDir,
     stdio: "ignore",
     env: {
@@ -105,7 +105,7 @@ async function main() {
   process.on("exit", stopServer);
 
   try {
-    const baseUrl = `http://localhost:${port}/admin-api`;
+    const baseUrl = `http://127.0.0.1:${port}/admin-api`;
     await waitForHealth(baseUrl);
 
     const health = await fetch(`${baseUrl}/health`);
@@ -192,6 +192,10 @@ async function main() {
         markdown: "# Hello",
       }),
     });
+    if (createRes.status !== 201) {
+      const errBody = await createRes.text();
+      console.error("Posts create failed. Status:", createRes.status, "Body:", errBody);
+    }
     assert.strictEqual(createRes.status, 201, "posts create failed");
     const createJson = await createRes.json();
     assert.strictEqual(createJson.ok, true, "posts create response not ok");
