@@ -133,7 +133,7 @@ final class PostsStore
         return self::parse_yaml_value($p);
       }, $parts));
     }
-    if ((str_starts_with($v, '"') && str_ends_with($v, '"')) || (str_starts_with($v, "'") && str_ends_with($v, "'"))) {
+    if ((substr($v, 0, 1) === '"' && substr($v, -1) === '"') || (substr($v, 0, 1) === "'" && substr($v, -1) === "'")) {
       return substr($v, 1, -1);
     }
     return $v;
@@ -170,7 +170,8 @@ final class PostsStore
       return $val ? 'true' : 'false';
     if (is_array($val)) {
       $items = array_map(function ($v) {
-        return self::yaml_encode_value($v); }, $val);
+        return self::yaml_encode_value($v);
+      }, $val);
       return '[' . implode(', ', $items) . ']';
     }
     $s = (string) $val;
