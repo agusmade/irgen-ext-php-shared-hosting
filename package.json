@@ -1,0 +1,53 @@
+{
+    "name": "irgen-ext-php-shared-hosting",
+    "version": "0.1.1",
+    "author": "Agus Made <krisnaparta@gmail.com>",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/agusmade/irgen-ext-php-shared-hosting.git"
+    },
+    "homepage": "https://github.com/agusmade/irgen-ext-php-shared-hosting",
+    "bugs": {
+        "url": "https://github.com/agusmade/irgen-ext-php-shared-hosting/issues"
+    },
+    "description": "irgen extension for generating PHP-based blogging system deployable to shared hosting",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./esm-entry.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "test": "npm run build && node tests/smoke.test.js && node tests/api.test.js && node tests/public-site.test.js",
+        "prepublishOnly": "npm run build",
+        "build:example": "irgen --targets=php-shared-hosting --ext=src/index.ts examples/basic.dsl.ts --outDir=generated/php-shared-hosting"
+    },
+    "keywords": [
+        "irgen",
+        "irgen-extension",
+        "php",
+        "shared-hosting",
+        "blog",
+        "cms"
+    ],
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "irgen": "^0.3.1",
+        "typescript": "^5.3.0"
+    },
+    "files": [
+        "dist",
+        "tests",
+        "templates",
+        "README.md",
+        "esm-entry.mjs"
+    ],
+    "peerDependencies": {
+        "irgen": "^0.3.1"
+    }
+}

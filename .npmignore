@@ -1,0 +1,16 @@
+# Dev & Test files
+manual-test/
+tests/
+examples/
+scripts/
+test-output*/
+my-php-test/
+.gitignore
+.npmignore
+tsconfig.json
+esm-entry.mjs
+src/
+
+# OS files
+.DS_Store
+*.log
