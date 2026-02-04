@@ -1,5 +1,11 @@
 # Changelog - PHP Shared Hosting Extension
 
+## [0.1.2] - 2026-02-04
+
+### Bug Fixes
+- **PHP 7.4 Compatibility**: Replaced modern PHP 8.0+ functions (`str_starts_with`, `str_ends_with`) with `substr` equivalents in `posts_store.php` to ensure compatibility with older shared hosting environments.
+- **Scaffolding Logic**: Fixed `ENOTDIR` error by ensuring the generated `package.json` uses unambiguous CLI arguments and single entry point (`app.dsl.ts`).
+
 ## [0.1.1] - 2026-02-03
 
 ### New Features (The Hybrid Platform Release)
