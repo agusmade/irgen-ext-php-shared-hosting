@@ -77,7 +77,7 @@ export function resolveOptions(userOptions: PhpSharedHostingOptions = {}): Requi
 
 export const extensionMetadata = {
     name: 'php-shared-hosting',
-    version: '0.1.1',
+    version: '0.1.2',
     description: 'Generate PHP-based blogging system for shared hosting',
     target: 'php-shared-hosting',
     mode: 'hybrid',
@@ -167,15 +167,16 @@ export default function register(ctx: ExtensionContext, options?: PhpSharedHosti
                 version: "0.1.0",
                 type: "module",
                 scripts: {
-                    "gen": "irgen app.dsl.ts ui.dsl.ts --ext=irgen-ext-php-shared-hosting --targets=frontend,php-shared-hosting",
-                    "build": "irgen app.dsl.ts ui.dsl.ts --ext=irgen-ext-php-shared-hosting --targets=frontend,php-shared-hosting && cd generated/frontend && npm install && npm run build"
+                    "gen": "irgen app.dsl.ts --ext=irgen-ext-php-shared-hosting --targets=frontend,php-shared-hosting --outDir=generated",
+                    "build": "npm run gen && cd generated/frontend && npm install && npm run build"
                 },
-                dependencies: { "irgen": "latest", "irgen-ext-php-shared-hosting": "latest" }
+                dependencies: { "irgen": "^0.3.1", "irgen-ext-php-shared-hosting": "^0.1.2" }
             };
             fs.writeFileSync(path.join(projectDir, "package.json"), JSON.stringify(pkgJson, null, 2));
 
             const appDsl = `
 import { app } from "irgen";
+import "./ui.dsl.ts";
 
 app("${options.projectName}", (t) => {
   t.meta("php-shared-hosting", {

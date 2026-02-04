@@ -57,11 +57,11 @@ frontend("portal", (f) => {
 
 ### 3. Running the Generator
 
-Point `irgen` to **all** your DSL files. The engine will merge them into a single integrated platform.
+Point `irgen` to your **main** DSL file (which imports any others). 
 
 ```bash
 # Generate both targets in one go
-npx irgen app.dsl.ts ui.dsl.ts \
+npx irgen app.dsl.ts \
   --ext=irgen-ext-php-shared-hosting \
   --targets=frontend,php-shared-hosting \
   --outDir=generated/hybrid
@@ -69,7 +69,17 @@ npx irgen app.dsl.ts ui.dsl.ts \
 
 ## 🏗️ Modern Architecture: Multi-DSL (Split DSL)
 
-We recommend splitting your definition into two or more files as shown above. This pattern provides:
+We recommend splitting your definition into two or more files (e.g., `app.dsl.ts` and `ui.dsl.ts`). To make this work, simply **import** your secondary DSLs into your main entry file:
+
+```typescript
+// app.dsl.ts (Main Entry)
+import { app } from "irgen";
+import "./ui.dsl.ts"; // <--- Import your UI definitions
+
+app("MyProject", (t) => { ... });
+```
+
+This pattern provides:
 
 1.  **Separation of Concerns**: Your data models (`entity()`) and backend configurations stay clean from UI layouts.
 2.  **Scalability**: You can easily add more frontends (e.g., a Mobile App or a Landing Page) without bloating a single file.
